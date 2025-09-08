@@ -1,47 +1,34 @@
 package com.example.lab_week_03_c
 
+import android.content.Intent
 import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.lab_week_03_c.ui.theme.LAB_WEEK_03_CTheme
+import android.util.Log
+import android.view.View
+import android.widget.Button
+import androidx.appcompat.app.AppCompatActivity
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
+    companion object{
+        private const val DEBUG = "DEBUG"
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            LAB_WEEK_03_CTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+        setContentView(R.layout.activity_main)
+        Log.d(DEBUG, "onCreate")
+
+        val buttonClickListener = View.OnClickListener { view ->
+            when (view.id) {
+                R.id.button_standard -> startActivity(
+                    Intent(this, StandardActivity::class.java)
+                )
+                R.id.button_single_top -> startActivity(
+                    Intent(this, SingleTopActivity::class.java)
+                )
             }
         }
-    }
-}
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    LAB_WEEK_03_CTheme {
-        Greeting("Android")
+        findViewById<Button>(R.id.button_standard).setOnClickListener(buttonClickListener)
+        findViewById<Button>(R.id.button_single_top).setOnClickListener(buttonClickListener)
     }
 }
